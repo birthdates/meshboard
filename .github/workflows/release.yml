@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+          check-latest: true
+      - name: Build binaries
+        run: |
+          mkdir -p dist
+          GOOS=darwin GOARCH=arm64 go build -trimpath -o dist/meshboard-darwin-arm64 ./cmd/meshboard
+          GOOS=linux GOARCH=amd64 go build -trimpath -o dist/meshboard-linux-amd64 ./cmd/meshboard
+          GOOS=windows GOARCH=amd64 go build -trimpath -o dist/meshboard-windows-amd64.exe ./cmd/meshboard
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

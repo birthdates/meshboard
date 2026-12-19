@@ -1,0 +1,23 @@
+# Binaries
+/meshboard
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+build/
+
+# Test & coverage
+*.test
+*.out
+coverage.txt
+
+# Local data & scratch
+.meshboard/
+*.tmp
+*.bak
+.DS_Store
+.idea/
+.vscode/
